@@ -4,9 +4,15 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 0.2.0 (the tag v<version> is created)'
+        required: true
 permissions:
   contents: write
 env:
+  TAG: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
   # Optional repository variables (Settings > Secrets and variables > Actions > Variables).
   SITE_URL: ${{ vars.SITE_URL }}
   STRIPE_PAYMENT_LINK: ${{ vars.STRIPE_PAYMENT_LINK }}
@@ -22,7 +28,7 @@ jobs:
         if: env.SITE_URL == ''
         run: echo "SITE_URL=https://$(printf %s "$GITHUB_REPOSITORY_OWNER" | tr A-Z a-z).github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
         shell: bash
-      - run: VERSION="${GITHUB_REF_NAME#v}" ./scripts/build-mac.sh
+      - run: VERSION="${TAG#v}" ./scripts/build-mac.sh
         shell: bash
       - uses: actions/upload-artifact@v6
         with:
@@ -41,8 +47,8 @@ jobs:
         if: env.SITE_URL == ''
         run: echo "SITE_URL=https://$(printf %s "$GITHUB_REPOSITORY_OWNER" | tr A-Z a-z).github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
       - run: go test ./...
-      - run: VERSION="${GITHUB_REF_NAME#v}" ./scripts/build-windows.sh
-      - run: VERSION="${GITHUB_REF_NAME#v}" ./scripts/build-linux.sh
+      - run: VERSION="${TAG#v}" ./scripts/build-windows.sh
+      - run: VERSION="${TAG#v}" ./scripts/build-linux.sh
       - uses: actions/upload-artifact@v6
         with:
           name: others
@@ -64,5 +70,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" \
-            --title "Second Shift ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Second Shift ${TAG#v}" --generate-notes
