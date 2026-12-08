@@ -39,7 +39,9 @@ func MatchLabel(argv []string, watches []Watch) string {
 		return ""
 	}
 	candidates := []string{baseName(argv[0])}
-	if interpreters[candidates[0]] || strings.HasPrefix(candidates[0], "python3.") {
+	// macOS's framework Python shows up as "Python", so compare in lower case.
+	interp := strings.ToLower(candidates[0])
+	if interpreters[interp] || strings.HasPrefix(interp, "python3.") {
 		for _, a := range argv[1:] {
 			if strings.HasPrefix(a, "-") {
 				continue

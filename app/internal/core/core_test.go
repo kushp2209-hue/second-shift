@@ -537,3 +537,11 @@ func TestWaitingCanKeepAwake(t *testing.T) {
 		t.Fatal(ev.Body)
 	}
 }
+
+func TestMatchMacFrameworkPython(t *testing.T) {
+	w := []Watch{{Label: "Codex", Names: []string{"codex"}}}
+	argv := []string{"/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python", "/tmp/x/codex"}
+	if got := MatchLabel(argv, w); got != "Codex" {
+		t.Fatalf("got %q", got)
+	}
+}
