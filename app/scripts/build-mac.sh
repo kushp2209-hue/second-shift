@@ -18,6 +18,7 @@ APP="$OUT/Second Shift.app"
 LDFLAGS="-s -w -X secondshift/internal/brand.Version=$VERSION"
 [[ -n "${SITE_URL:-}" ]] && LDFLAGS="$LDFLAGS -X secondshift/internal/brand.SiteURL=$SITE_URL"
 [[ -n "${STRIPE_PAYMENT_LINK:-}" ]] && LDFLAGS="$LDFLAGS -X secondshift/internal/brand.StripePaymentLink=$STRIPE_PAYMENT_LINK"
+[[ -n "${GITHUB_REPOSITORY:-}" ]] && LDFLAGS="$LDFLAGS -X secondshift/internal/brand.Repo=$GITHUB_REPOSITORY"
 
 [[ "$(uname)" == "Darwin" ]] || { echo "Run this on a Mac."; exit 1; }
 command -v go >/dev/null || { echo "Install Go first: https://go.dev/dl/"; exit 1; }

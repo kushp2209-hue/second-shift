@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy: Second Shift</title>
-<meta name="description" content="Second Shift collects nothing. It has no accounts or analytics, and only connects to the internet if you turn on phone notifications.">
+<meta name="description" content="Second Shift collects nothing. It has no accounts or analytics. It checks GitHub for updates once a day, and sends phone notifications only if you turn them on.">
 <link rel="canonical" href="https://secondshift.app/privacy">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#12102a">
@@ -40,7 +40,7 @@
 <div class="narrow prose">
   <h2>The app</h2>
   <ul>
-    <li>Second Shift makes no network connections of its own unless you turn on phone notifications (below). It has no analytics, crash reporting, update checks or account.</li>
+    <li>Second Shift has no analytics, crash reporting or account. It makes one network request of its own: once a day it asks GitHub for the newest version number, so it can tell you when there's an update. That request carries nothing about you or your computer beyond what any web request does (your IP address). You can turn it off with <code>checkForUpdates</code> in the settings file. Phone notifications, if you turn them on, are described below.</li>
     <li>To tell whether an agent is working, it reads the list of running programs and how much processor time each one uses. It does this on your computer and never stores or sends that list. It reads nothing inside the programs, your files or your conversations.</li>
     <li>The Claude Code integration passes Second Shift the type of each event (for example "a tool was used") and the session's ID. Claude Code sends more than that, but Second Shift ignores the rest and stores only short-lived "keep awake" notes, which it deletes when they expire. With phone notifications on, a question from Claude also leaves a small file holding the notification text until the app sends it, usually within seconds.</li>
     <li>Everything Second Shift saves stays on your computer: its settings, a small status file and an activity log (times plus what it did and why, capped at about half a megabyte).</li>

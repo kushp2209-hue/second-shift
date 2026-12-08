@@ -16,6 +16,7 @@ import (
 	"secondshift/internal/brand"
 	"secondshift/internal/core"
 	"secondshift/internal/engine"
+	"secondshift/internal/update"
 )
 
 //go:embed icons/*
@@ -86,6 +87,8 @@ func onReady(e *engine.Engine, act Actions) {
 	mSetup.Hide()
 	mResume := systray.AddMenuItem("Keep going: start a new session", "The time limit stopped keep-awake. Click to allow another session.")
 	mResume.Hide()
+	mUpdate := systray.AddMenuItem("Update available", "A newer version of Second Shift is out. Click to see how to update.")
+	mUpdate.Hide()
 	systray.AddSeparator()
 
 	mAuto := systray.AddMenuItemCheckbox("Automatic: awake while agents work", "", true)
@@ -109,6 +112,21 @@ func onReady(e *engine.Engine, act Actions) {
 	systray.AddSeparator()
 	mSupport := systray.AddMenuItem("Support Second Shift…", "Second Shift is free. Tips keep it going.")
 	mQuit := systray.AddMenuItem("Quit Second Shift", "Restores normal sleep and quits")
+
+	// Once a day, ask GitHub for the newest version number.
+	go func() {
+		time.Sleep(time.Minute)
+		for {
+			if e.Config().CheckUpdates {
+				if v, err := update.Latest(brand.Repo); err == nil && update.Newer(v, brand.Version) {
+					mUpdate.SetTitle("Update available: version " + v + "…")
+					mUpdate.Show()
+					e.Log.Printf("version %s is available (this is %s)", v, brand.Version)
+				}
+			}
+			time.Sleep(24 * time.Hour)
+		}
+	}()
 
 	// One lock for all menu changes: updates come from the engine's tick
 	// goroutine and from the click handler.
@@ -221,6 +239,8 @@ func onReady(e *engine.Engine, act Actions) {
 				act.Open(brand.GuideURL() + "#uninstall")
 				systray.Quit()
 				return
+			case <-mUpdate.ClickedCh:
+				act.Open(brand.UpdateURL())
 			case <-mWait.ClickedCh:
 				if e.Config().WaitMinutes > 0 {
 					e.SetWaitMinutes(0)

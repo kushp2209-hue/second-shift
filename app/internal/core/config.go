@@ -59,6 +59,8 @@ type Config struct {
 	NtfyServer          string `json:"phoneNotificationsServer"`
 	NtfyTopic           string `json:"phoneNotificationsTopic"`
 	NotifyOnlyLidClosed bool   `json:"phoneNotificationsOnlyWhenLidClosed"`
+	// CheckUpdates asks GitHub once a day for the newest version number.
+	CheckUpdates bool `json:"checkForUpdates"`
 }
 
 // DefaultConfig returns the settings a new install starts with.
@@ -78,6 +80,7 @@ func DefaultConfig() Config {
 		Watches:             DefaultWatches(),
 		NtfyServer:          "https://ntfy.sh",
 		NotifyOnlyLidClosed: true,
+		CheckUpdates:        true,
 	}
 }
 

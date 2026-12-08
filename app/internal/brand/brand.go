@@ -16,6 +16,9 @@ var (
 	// customer chooses price). Empty or REPLACE_ME: the menu opens the
 	// site's support page instead.
 	StripePaymentLink = "https://buy.stripe.com/REPLACE_ME"
+	// Repo is the GitHub repository ("owner/name") whose releases are
+	// checked for updates.
+	Repo = "kushp2209-hue/second-shift"
 )
 
 func site() string {
@@ -24,6 +27,9 @@ func site() string {
 	}
 	return SiteURL + "/"
 }
+
+// UpdateURL explains how to update (re-run the installer).
+func UpdateURL() string { return site() + "guide.html#update" }
 
 // GuideURL is the user guide.
 func GuideURL() string { return site() + "guide.html" }

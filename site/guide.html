@@ -49,6 +49,7 @@
     <li><a href="#menu">The menu</a></li>
     <li><a href="#settings">Settings</a></li>
     <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#update">Updating</a></li>
     <li><a href="#uninstall">Uninstall</a></li>
   </ol>
 </nav>
@@ -161,6 +162,7 @@ secondshift release --id import</code></pre>
     <tr><td><code>turnDisplayOffWhenLidClosed</code></td><td>true</td><td>Mac only. Turns the built-in screen off when the lid closes.</td></tr>
     <tr><td><code>hookHoldMinutes</code></td><td>20</td><td>How long each Claude Code event keeps the laptop awake if no "finished" event arrives.</td></tr>
     <tr><td><code>stayAwakeWhileClaudeWaitsMinutes</code></td><td>0</td><td>How long to stay awake when Claude Code asks you something or finishes a turn, so you can <a href="#remote">answer from your phone</a>. 0 lets the laptop sleep instead.</td></tr>
+    <tr><td><code>checkForUpdates</code></td><td>true</td><td>Ask GitHub once a day whether a newer version exists. Nothing else is sent.</td></tr>
     <tr><td><code>watchProcesses</code></td><td>true</td><td>Look for busy agent programs in the process list.</td></tr>
     <tr><td><code>cpuBusyPercent</code></td><td>3</td><td>A watched program using at least this share of one processor core counts as working.</td></tr>
     <tr><td><code>phoneNotifications</code></td><td>false</td><td>Send <a href="#phone">phone notifications</a>. Easiest to switch from the menu.</td></tr>
@@ -190,7 +192,10 @@ secondshift release --id import</code></pre>
 <h3>What is it doing right now?</h3>
 <pre><code>secondshift status</code></pre>
 
-<h2 id="uninstall">8. Uninstall</h2>
+<h2 id="update">8. Updating</h2>
+<p>Once a day, Second Shift asks GitHub for the newest version number. When there's a newer version, the menu shows <strong>Update available</strong>. To update, run the <a href="#install">install command</a> again. It replaces the app, keeps your settings and starts the new version. To turn the check off, set <code>checkForUpdates</code> to false.</p>
+
+<h2 id="uninstall">9. Uninstall</h2>
 <p>Choose <strong>More › Uninstall</strong> in the menu, or run <code>secondshift uninstall</code>. This:</p>
 <ul>
   <li>puts normal sleep back,</li>
