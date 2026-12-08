@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44">
+  <defs><mask id="c"><rect width="44" height="44" fill="#000"/><circle cx="20" cy="17" r="12" fill="#fff"/><circle cx="25.5" cy="12.5" r="10" fill="#000"/></mask>
+  <mask id="lid"><rect width="44" height="44" fill="#fff"/><circle cx="22" cy="36" r="4" fill="#000"/></mask></defs>
+  <rect width="44" height="44" fill="#FFAF3F" mask="url(#c)"/>
+  <rect x="6" y="34" width="32" height="4" rx="2" fill="#7C74E0" mask="url(#lid)"/>
+  <circle cx="22" cy="36" r="2.6" fill="#FFAF3F"/>
+</svg>

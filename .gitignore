@@ -1,0 +1,5 @@
+app/dist/
+screens/
+*.test
+.DS_Store
+docs/STEPS-FOR-*.md

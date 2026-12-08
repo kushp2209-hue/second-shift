@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide: Second Shift</title>
+<meta name="description" content="How to install, set up and use Second Shift on Mac, Windows and Linux, plus settings, troubleshooting and how to uninstall.">
+<link rel="canonical" href="https://secondshift.app/guide">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#12102a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Second Shift</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="index.html#how">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head">
+  <div class="narrow">
+    <p class="eyebrow">Guide</p>
+    <h1>Using Second Shift</h1>
+    <p>Setup takes about two minutes. After that you mostly forget it's there.</p>
+  </div>
+</div>
+<div class="narrow prose">
+
+<nav class="toc" aria-label="On this page">
+  <strong>On this page</strong>
+  <ol>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#claude-code">Connect Claude Code</a></li>
+    <li><a href="#other-agents">Other agents and scripts</a></li>
+    <li><a href="#phone">Phone notifications</a></li>
+    <li><a href="#menu">The menu</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#uninstall">Uninstall</a></li>
+  </ol>
+</nav>
+
+<h2 id="install">1. Install</h2>
+<p>The quickest way is one command. It downloads the newest version from the public release page, installs it for your user account, connects Claude Code if you use it, and starts the app.</p>
+<div class="install" data-install>
+  <div class="install-tabs" role="group" aria-label="Your computer">
+    <button type="button" data-os="unix" aria-selected="true">Mac or Linux</button>
+    <button type="button" data-os="win" aria-selected="false">Windows</button>
+  </div>
+  <div data-for="unix">
+    <div class="install-cmd"><code data-cmd="unix">curl -fsSL https://secondshift.app/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
+    <p class="install-hint">Paste into Terminal (Mac: open Spotlight and type Terminal).</p>
+  </div>
+  <div data-for="win" hidden>
+    <div class="install-cmd"><code data-cmd="win">irm https://secondshift.app/install.ps1 | iex</code><button type="button" class="copy" data-copy>Copy</button></div>
+    <p class="install-hint">Paste into PowerShell (open Start and type PowerShell). No admin rights needed.</p>
+  </div>
+</div>
+<p>Want to see what it does first? Open the same address in your browser to read the script. Running the command again later updates Second Shift to the newest version.</p>
+
+<h3 id="install-mac">Mac</h3>
+<p>You need macOS 13 Ventura or later, on an Apple Silicon or Intel Mac. The app goes into Applications and a moon appears in the menu bar. There's no window: everything happens from that menu.</p>
+<p>The installer asks for your Mac password once, so that Second Shift may switch lid sleep off and on. <a href="#mac-setup">What this does</a>. If you skip it, choose <strong>Finish setup</strong> in the menu later.</p>
+<p><strong>Prefer a normal download?</strong> <a data-link="mac-dmg" href="#install">Download the disk image</a> and drag Second Shift into Applications. Because the app isn't notarized by Apple, macOS will block it the first time: open <strong>System Settings › Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>. The one-line install avoids this step.</p>
+
+<h3 id="mac-setup">Why the Mac version needs your password once</h3>
+<p>Apps that only keep a Mac awake while it's idle, like the built-in <code>caffeinate</code> command, can't stop the sleep that comes with closing the lid. macOS has one switch for that, <code>pmset disablesleep</code>, and only an administrator can flip it.</p>
+<p>Setup adds the file <code>/etc/sudoers.d/second-shift</code>. It lets your user account run exactly two commands without a password, and nothing else:</p>
+<pre><code>yourname ALL = (root) NOPASSWD: /usr/bin/pmset -a disablesleep 1, /usr/bin/pmset -a disablesleep 0</code></pre>
+<p>macOS checks the file for mistakes before it goes in. <a href="#uninstall">Uninstall</a> removes it again.</p>
+
+<h3 id="install-windows">Windows</h3>
+<p>You need Windows 10 or 11. The installer puts Second Shift in <code>%LOCALAPPDATA%\Programs\Second Shift</code>, adds it to the Start menu and starts it. Look for the moon in the notification area near the clock; if you can't see it, click the <strong>^</strong> arrow.</p>
+<p>Windows needs no admin rights. Second Shift switches your power plan's "When I close the lid" setting to "Do nothing" while agents work, then puts your own setting back.</p>
+<p><strong>Prefer a normal download?</strong> <a data-link="windows" href="#install">Download the zip</a> (or the <a data-link="windows-arm" href="#install">Arm version</a> for Snapdragon laptops), unzip it somewhere permanent and run <strong>Second Shift.exe</strong>. If SmartScreen says "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+
+<h3 id="install-linux">Linux (beta)</h3>
+<p>You need a desktop that uses systemd, which covers Ubuntu, Fedora, Debian and most others, and a tray that shows app icons (GNOME needs the AppIndicator extension, which Ubuntu includes). The installer puts the app in <code>~/.local/share/second-shift</code> and adds it to your app list.</p>
+<p>Linux needs no admin rights: while agents work, Second Shift asks systemd to ignore the lid, and the request ends the moment Second Shift stops. Heat isn't checked on Linux, so the battery floor and time limit are the safety nets. Manual downloads: <a data-link="linux" href="#install">x86-64</a>, <a data-link="linux-arm" href="#install">Arm</a>.</p>
+
+<h2 id="claude-code">2. Connect Claude Code</h2>
+<p>The installer does this for you if Claude Code is on your computer. To switch it on or off later, choose <strong>Claude Code integration</strong> in the menu. It adds a few hooks to <code>~/.claude/settings.json</code>, Claude Code's own settings file, so that Claude Code tells Second Shift:</p>
+<ul>
+  <li>when you send a prompt or Claude uses a tool, so the laptop stays awake,</li>
+  <li>when Claude finishes, hits an error or the session ends, so it can sleep,</li>
+  <li>when Claude stops to wait for you (for example, a permission prompt), so it can sleep instead of waiting all night.</li>
+</ul>
+<p>Your other settings and hooks are left as they are, and a backup of the file is saved next to it as <code>settings.json.before-second-shift</code>. Claude Code sessions that were already open pick up the change after a restart.</p>
+<p>If Claude finishes a turn while something is still running in the background, such as a long build, Second Shift keeps the laptop awake for up to an hour so that work can finish.</p>
+<div class="note">If you press Esc to interrupt Claude, Claude Code doesn't report it. The laptop then stays awake for up to 20 more minutes before it goes to sleep.</div>
+
+<h2 id="other-agents">3. Other agents and scripts</h2>
+<h3>Detected automatically</h3>
+<p>Second Shift checks the process list every few seconds. While one of these programs is using the processor, it counts as working: Claude Code, Codex, Cursor Agent, Gemini CLI, Aider, OpenCode, Goose and Amp. Two minutes after it goes quiet, normal sleep comes back.</p>
+<p>On Windows, Second Shift can only see each program's name, not the script it runs. Agents installed with npm all run as <code>node.exe</code>, so it can't tell them apart. For those, use the Claude Code integration or <code>secondshift run</code>.</p>
+<h3>Anything else: <code>secondshift run</code></h3>
+<p>Put <code>secondshift run --</code> in front of a command to keep the laptop awake until that command ends:</p>
+<pre><code>secondshift run -- codex exec "upgrade the dependencies"
+secondshift run -- ./train.sh</code></pre>
+<p>On a Mac or Linux, the installer puts the <code>secondshift</code> command in <code>~/.local/bin</code>. If your terminal can't find it, add that folder to your PATH. On Windows, it's <code>secondshift.exe</code> in <code>%LOCALAPPDATA%\Programs\Second Shift</code>.</p>
+<h3>Holds, for your own scripts and hooks</h3>
+<pre><code>secondshift hold --minutes 45 --label "Nightly import" --id import
+secondshift release --id import</code></pre>
+<p>A hold runs out on its own, so a script that crashes can't keep the laptop awake for ever.</p>
+
+<h2 id="phone">4. Phone notifications</h2>
+<p>Turn on <strong>Phone notifications</strong> in the menu and Second Shift opens a page with a QR code. Install the free <a href="https://ntfy.sh" rel="noopener">ntfy</a> app on your phone (iPhone or Android), scan the code, and you're done. No account is needed.</p>
+<p>You'll get a message when:</p>
+<ul>
+  <li>your agents finish a session that kept the laptop awake for at least two minutes,</li>
+  <li>Claude Code stops to ask you something, such as a permission prompt,</li>
+  <li>a safety limit (battery, heat or the time limit) stops a session early.</li>
+</ul>
+<p>On a Mac, these only go out while the lid is closed, since with the lid open you can see for yourself. Set <code>phoneNotificationsOnlyWhenLidClosed</code> to false to get them all the time. Windows, and some Linux laptops, don't tell apps whether the lid is shut, so there you get them whether the lid is open or closed.</p>
+<p>Each message goes to ntfy.sh on a channel with a long random name that only you know. Messages say things like "Your agents finished after 1h 20m"; your code, prompts and file names are never included. If you run your own ntfy server, put its address in <code>phoneNotificationsServer</code>. To see the QR code again, choose <strong>More › Phone notification setup</strong>.</p>
+
+<h3 id="remote">Answering Claude from your phone</h3>
+<p>If you use Claude Code's Remote Control, or anything else that lets you reply to Claude from your phone, the laptop has to stay awake while Claude waits for your answer. Tick <strong>Stay awake while Claude waits for me</strong> in the menu. Then, when Claude asks you something or finishes a turn, the laptop stays awake for up to 45 more minutes so you can reply. The battery floor, heat stop and time limit still apply. The setting is <code>stayAwakeWhileClaudeWaitsMinutes</code> (0 turns it off, up to 240).</p>
+
+<h2 id="menu">5. The menu</h2>
+<ul>
+  <li><strong>The top line</strong> says what's happening and why, for example "Awake: Claude Code working" or "Sleep allowed: battery at 24% (limit 25%)".</li>
+  <li><strong>Automatic</strong>, the default, keeps the laptop awake only while agents work.</li>
+  <li><strong>Keep awake for 1 or 3 hours</strong> is for anything Second Shift can't detect. The safety limits still apply, and it goes back to Automatic when the time runs out.</li>
+  <li><strong>Off</strong> lets the laptop sleep normally, whatever is running.</li>
+  <li><strong>Keep going: start a new session</strong> appears after the 8-hour limit stops a session. Click it to allow another one.</li>
+  <li><strong>Stay awake while Claude waits for me</strong> is off by default. See <a href="#remote">answering Claude from your phone</a>.</li>
+  <li><strong>Start at login</strong> is on by default. It also lets Second Shift clean up after a power cut.</li>
+  <li><strong>More › Open activity log</strong> lists everything Second Shift did and why. Look here first if the laptop did something you didn't expect.</li>
+</ul>
+
+<h2 id="settings">6. Settings</h2>
+<p>Choose <strong>More › Open settings file</strong>. Changes take effect within a few seconds, with no restart. The file lives at:</p>
+<ul>
+  <li>Mac: <code>~/Library/Application Support/Second Shift/settings.json</code></li>
+  <li>Windows: <code>%APPDATA%\Second Shift\settings.json</code></li>
+  <li>Linux: <code>~/.config/Second Shift/settings.json</code></li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>allowOnBattery</code></td><td>true</td><td>Set to false to stay awake only while plugged in.</td></tr>
+    <tr><td><code>batteryFloorPercent</code></td><td>25</td><td>On battery, sleep comes back at this level. It resumes when charging or 5 points higher. Allowed range: 5 to 95.</td></tr>
+    <tr><td><code>stopWhenHot</code></td><td>true</td><td>Mac only. Sleep when macOS reports serious heat, then wait at least 10 minutes.</td></tr>
+    <tr><td><code>maxSessionHours</code></td><td>8</td><td>The longest one keep-awake session can last. Up to 24.</td></tr>
+    <tr><td><code>graceSeconds</code></td><td>120</td><td>How long to stay awake after the last agent stops.</td></tr>
+    <tr><td><code>turnDisplayOffWhenLidClosed</code></td><td>true</td><td>Mac only. Turns the built-in screen off when the lid closes.</td></tr>
+    <tr><td><code>hookHoldMinutes</code></td><td>20</td><td>How long each Claude Code event keeps the laptop awake if no "finished" event arrives.</td></tr>
+    <tr><td><code>stayAwakeWhileClaudeWaitsMinutes</code></td><td>0</td><td>How long to stay awake when Claude Code asks you something or finishes a turn, so you can <a href="#remote">answer from your phone</a>. 0 lets the laptop sleep instead.</td></tr>
+    <tr><td><code>watchProcesses</code></td><td>true</td><td>Look for busy agent programs in the process list.</td></tr>
+    <tr><td><code>cpuBusyPercent</code></td><td>3</td><td>A watched program using at least this share of one processor core counts as working.</td></tr>
+    <tr><td><code>phoneNotifications</code></td><td>false</td><td>Send <a href="#phone">phone notifications</a>. Easiest to switch from the menu.</td></tr>
+    <tr><td><code>phoneNotificationsOnlyWhenLidClosed</code></td><td>true</td><td>Only notify while the lid is closed.</td></tr>
+    <tr><td><code>phoneNotificationsServer</code></td><td>https://ntfy.sh</td><td>The ntfy server to use.</td></tr>
+    <tr><td><code>phoneNotificationsTopic</code></td><td>random</td><td>Your private channel name. Made for you the first time you turn notifications on.</td></tr>
+    <tr><td><code>watchedPrograms</code></td><td>see file</td><td>Names to look for. Add your own, e.g. <code>{"label": "My agent", "names": ["my-agent"]}</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="troubleshooting">7. Troubleshooting</h2>
+<h3>The laptop still slept with the lid closed</h3>
+<ul>
+  <li>Check the top line of the menu. If it says "Sleep allowed", it also says why (battery, heat or the time limit).</li>
+  <li>On a Mac, if the menu shows <strong>Finish setup</strong>, setup hasn't been done yet.</li>
+  <li>Open the activity log. Each change is written there with the time and the reason.</li>
+  <li>On Windows, a workplace policy may control the lid setting. If so, the menu says so.</li>
+</ul>
+<h3>The laptop won't sleep any more</h3>
+<p>Choose <strong>Off</strong> in the menu, or run <code>secondshift restore</code>. To check by hand:</p>
+<ul>
+  <li>Mac: run <code>pmset -g</code>. If it shows <code>SleepDisabled 1</code>, run <code>sudo pmset -a disablesleep 0</code>.</li>
+  <li>Windows: open <strong>Control Panel › Power Options › Choose what closing the lid does</strong> and pick the options you want.</li>
+  <li>Linux: run <code>systemd-inhibit --list</code>. If "Second Shift" is listed, quit the app or run <code>secondshift restore</code>.</li>
+</ul>
+<h3>What is it doing right now?</h3>
+<pre><code>secondshift status</code></pre>
+
+<h2 id="uninstall">8. Uninstall</h2>
+<p>Choose <strong>More › Uninstall</strong> in the menu, or run <code>secondshift uninstall</code>. This:</p>
+<ul>
+  <li>puts normal sleep back,</li>
+  <li>removes the Claude Code hooks,</li>
+  <li>turns off start at login,</li>
+  <li>on a Mac, removes the setup rule (macOS asks for your password).</li>
+</ul>
+<p>Then delete the app: drag it to the Trash on a Mac, delete the <code>Second Shift</code> folder in <code>%LOCALAPPDATA%\Programs</code> on Windows, or on Linux delete <code>~/.local/share/second-shift</code>, <code>~/.local/bin/secondshift</code> and <code>~/.local/share/applications/second-shift.desktop</code>. On a Mac, also delete <code>~/.local/bin/secondshift</code> if the installer made it. Uninstall first: if you only delete the app, Claude Code keeps trying to run hooks that no longer exist.</p>
+<p>Settings and the activity log stay in the folder listed under <a href="#settings">Settings</a>. Delete that folder too if you want them gone.</p>
+
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="26" height="26">Second Shift</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="guide.html">Guide</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a data-link="source" href="#">Source code</a></li>
+      </ul>
+    </nav>
+    <p>© <span data-year>2026</span> Second Shift. Not affiliated with Anthropic, OpenAI, Apple or Microsoft.</p>
+  </div>
+</footer>
+</body>
+</html>

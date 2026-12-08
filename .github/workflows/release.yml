@@ -1,0 +1,68 @@
+name: Release
+# Push a tag like v0.2.0 to build every download and publish a GitHub
+# release. The install scripts always fetch the newest release.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+env:
+  # Optional repository variables (Settings > Secrets and variables > Actions > Variables).
+  SITE_URL: ${{ vars.SITE_URL }}
+  STRIPE_PAYMENT_LINK: ${{ vars.STRIPE_PAYMENT_LINK }}
+jobs:
+  mac:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version-file: app/go.mod, cache-dependency-path: app/go.sum }
+      - name: Default site address
+        if: env.SITE_URL == ''
+        run: echo "SITE_URL=https://$(printf %s "$GITHUB_REPOSITORY_OWNER" | tr A-Z a-z).github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
+        shell: bash
+      - run: VERSION="${GITHUB_REF_NAME#v}" ./scripts/build-mac.sh
+        shell: bash
+      - uses: actions/upload-artifact@v6
+        with:
+          name: mac
+          path: |
+            app/dist/macos/second-shift-macos.tar.gz
+            app/dist/macos/*.dmg
+  others:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version-file: app/go.mod, cache-dependency-path: app/go.sum }
+      - name: Default site address
+        if: env.SITE_URL == ''
+        run: echo "SITE_URL=https://$(printf %s "$GITHUB_REPOSITORY_OWNER" | tr A-Z a-z).github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
+      - run: go test ./...
+      - run: VERSION="${GITHUB_REF_NAME#v}" ./scripts/build-windows.sh
+      - run: VERSION="${GITHUB_REF_NAME#v}" ./scripts/build-linux.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: others
+          path: |
+            app/dist/second-shift-windows-*.zip
+            app/dist/second-shift-linux-*.tar.gz
+  publish:
+    needs: [mac, others]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with: { path: out, merge-multiple: true }
+      - name: Fill in the download address in the installers
+        run: |
+          sed -i "s|__REPO__|$GITHUB_REPOSITORY|" install.sh install.ps1
+          cp install.sh install.ps1 out/
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" \
+            --title "Second Shift ${GITHUB_REF_NAME#v}" --generate-notes

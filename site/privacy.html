@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: Second Shift</title>
+<meta name="description" content="Second Shift collects nothing. It has no accounts or analytics, and only connects to the internet if you turn on phone notifications.">
+<link rel="canonical" href="https://secondshift.app/privacy">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#12102a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Second Shift</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="index.html#how">How it works</a>
+      <a class="hide-sm" href="index.html#safety">Safety</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="guide.html">Guide</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head">
+  <div class="narrow">
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy policy</h1>
+    <p>Short version: Second Shift collects nothing.</p>
+  </div>
+</div>
+<div class="narrow prose">
+  <h2>The app</h2>
+  <ul>
+    <li>Second Shift makes no network connections of its own unless you turn on phone notifications (below). It has no analytics, crash reporting, update checks or account.</li>
+    <li>To tell whether an agent is working, it reads the list of running programs and how much processor time each one uses. It does this on your computer and never stores or sends that list. It reads nothing inside the programs, your files or your conversations.</li>
+    <li>The Claude Code integration passes Second Shift the type of each event (for example "a tool was used") and the session's ID. Claude Code sends more than that, but Second Shift ignores the rest and stores only short-lived "keep awake" notes, which it deletes when they expire. With phone notifications on, a question from Claude also leaves a small file holding the notification text until the app sends it, usually within seconds.</li>
+    <li>Everything Second Shift saves stays on your computer: its settings, a small status file and an activity log (times plus what it did and why, capped at about half a megabyte).</li>
+    <li>Links in the menu ("Guide and help", "Support Second Shift") open in your browser. Nothing is sent until you click one.</li>
+  </ul>
+  <h2>Phone notifications (off unless you turn them on)</h2>
+  <p>When you turn them on, Second Shift sends each notification to <a href="https://docs.ntfy.sh/privacy/">ntfy.sh</a> (or a ntfy server you choose), which passes it to the ntfy app on your phone. A notification holds a title, a short sentence such as "Your agents finished after 1h 20m" or "Claude Code needs your permission to continue", and the channel name. Your code, prompts, file names and the list of running programs are never sent. The channel has a long random name that only you know; anyone who learns it could read your notifications, so don't share the QR code. ntfy.sh keeps messages for a short time so your phone can fetch them, and its server sees your computer's IP address, like any website you visit.</p>
+  <h2>Installing</h2>
+  <p>The install command downloads Second Shift from its public GitHub release page. GitHub sees that download like any other; see <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+  <h2>This website</h2>
+  <p>This site uses no cookies, analytics or third-party scripts. The host keeps standard server logs for security.</p>
+  <h2>Tips</h2>
+  <p>If you leave a tip, Stripe processes the payment and gives us the details any seller receives: your name, email address, the amount and the country of your card. We use them only for receipts and accounting. See <a href="https://stripe.com/privacy">Stripe's privacy policy</a>.</p>
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will be posted on this page with its date.</p>
+  <p><em>Last updated: December 2026.</em></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="26" height="26">Second Shift</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="guide.html">Guide</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a data-link="source" href="#">Source code</a></li>
+      </ul>
+    </nav>
+    <p>© <span data-year>2026</span> Second Shift. Not affiliated with Anthropic, OpenAI, Apple or Microsoft.</p>
+  </div>
+</footer>
+</body>
+</html>

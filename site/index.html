@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Shift: close the lid, your AI agents keep working</title>
+<meta name="description" content="Second Shift is a free Mac, Windows and Linux app that keeps your laptop awake with the lid closed while Claude Code, Codex and other AI agents work, then lets it sleep when they stop.">
+<link rel="canonical" href="https://secondshift.app/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#12102a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Second Shift">
+<meta property="og:title" content="Second Shift: close the lid, your AI agents keep working">
+<meta property="og:description" content="A free Mac, Windows and Linux app that keeps your laptop awake with the lid closed while AI agents work, then lets it sleep when they stop.">
+<meta property="og:url" content="https://secondshift.app/">
+<meta property="og:image" content="https://secondshift.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34">Second Shift</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#safety">Safety</a>
+      <a href="#faq">FAQ</a>
+      <a href="guide.html">Guide</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <img class="hero-logo" src="assets/img/logo.svg" alt="" width="112" height="112">
+    <h1 id="hero-title">Close the lid. Your agents keep working.</h1>
+    <p class="lede">Second Shift keeps your laptop awake with the lid shut while Claude Code, Codex and other AI agents are busy. When they finish, it lets the laptop sleep again.</p>
+    <div class="install" data-install>
+      <div class="install-tabs" role="group" aria-label="Your computer">
+        <button type="button" data-os="unix" aria-selected="true">Mac or Linux</button>
+        <button type="button" data-os="win" aria-selected="false">Windows</button>
+      </div>
+      <div data-for="unix">
+        <div class="install-cmd"><code data-cmd="unix">curl -fsSL https://secondshift.app/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
+        <p class="install-hint">Paste this into Terminal. On a Mac, it asks for your password once.</p>
+      </div>
+      <div data-for="win" hidden>
+        <div class="install-cmd"><code data-cmd="win">irm https://secondshift.app/install.ps1 | iex</code><button type="button" class="copy" data-copy>Copy</button></div>
+        <p class="install-hint">Paste this into PowerShell (open Start and type PowerShell). No admin rights needed.</p>
+      </div>
+    </div>
+    <p class="also">Free, no account. macOS 13 or later, Windows 10 or 11, Linux (beta). It connects to Claude Code by itself. <a href="guide.html#install">Other ways to install</a></p>
+    <ul class="trust" aria-label="At a glance">
+      <li>Awake only while agents work</li>
+      <li>Stops at low battery</li>
+      <li>Puts your settings back, even after a crash</li>
+    </ul>
+  </div>
+</section>
+
+<section id="why" aria-labelledby="why-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">The problem</p>
+      <h2 id="why-title">Shutting the lid stops the work</h2>
+      <p>You start a long task in Claude Code, close the laptop to head home, and the task stops the moment the lid goes down. When you open it again it's sitting exactly where you left it.</p>
+      <p>Keep-awake tools like the <code>caffeinate</code> command, which Claude Code already runs while it works, only stop the laptop dozing off when it's idle. Closing the lid is a separate kind of sleep, and those tools can't stop it.</p>
+      <p>You can switch lid sleep off yourself, but then you have to remember to switch it back on. Forget once, and the laptop stays awake in your bag all night, getting hot and draining its battery.</p>
+    </div>
+    <div class="menu-mock" role="img" aria-label="The Second Shift menu, showing: Awake: Claude Code working. Battery 64%, on battery, lid closed, awake for 42 min. Automatic is ticked.">
+      <div><strong>Awake: Claude Code working</strong></div>
+      <div class="dim">Battery 64%, on battery · lid closed · awake for 42 min</div>
+      <div class="sep"></div>
+      <div class="on">Automatic: awake while agents work</div>
+      <div class="off">Keep awake for 1 hour</div>
+      <div class="off">Keep awake for 3 hours</div>
+      <div class="off">Off: let the computer sleep normally</div>
+      <div class="sep"></div>
+      <div class="on">Claude Code integration</div>
+      <div class="on">Start at login</div>
+      <div class="off">More</div>
+      <div class="sep"></div>
+      <div class="off">Support Second Shift…</div>
+      <div class="off">Quit Second Shift</div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-title">It only stays up while there's work</h2>
+    <p class="section-intro">Second Shift lives in your menu bar (or the system tray on Windows and Linux) and checks every few seconds whether an agent is busy.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="icon" aria-hidden="true">⚡</span>
+        <h3>Knows when Claude Code is working</h3>
+        <p>One click adds a small integration to Claude Code. Claude then tells Second Shift when a task starts, when it's done, and when it's waiting for you.</p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">👀</span>
+        <h3>Spots other agents too</h3>
+        <p>Codex, Gemini CLI, Cursor Agent, Aider, OpenCode, Goose and Amp count as working while they're using the processor. For anything else, start it with <code>secondshift run --</code>. (Windows has <a href="guide.html#other-agents">one limitation</a>.)</p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">📱</span>
+        <h3>Tells your phone</h3>
+        <p>Turn on phone notifications and you'll get a ping when your agents finish, or when Claude stops to ask you something while the lid is shut. It uses the free <a href="https://ntfy.sh" rel="noopener">ntfy</a> app; no account needed.</p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">🌙</span>
+        <h3>Sleeps when they stop</h3>
+        <p>Two minutes after the last agent finishes, normal sleep comes back. If Claude stops to ask you something, the laptop sleeps rather than waiting all night for an answer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="night-title">
+  <div class="narrow">
+    <p class="eyebrow">A typical night</p>
+    <h2 id="night-title">What it looks like</h2>
+    <ol class="night">
+      <li class="awake"><time>11:40 PM</time><span>You ask Claude Code to migrate the test suite, close the lid and go to bed. Second Shift keeps the laptop awake and turns the screen off.</span></li>
+      <li class="awake"><time>12:15 AM</time><span>Claude is still running tests. The laptop stays awake.</span></li>
+      <li><time>1:05 AM</time><span>Claude finishes. If you turned on phone notifications, your phone buzzes once. Two minutes later the laptop goes to sleep, the same as if Second Shift weren't there.</span></li>
+      <li><time>7:30 AM</time><span>You open the lid to a finished task and a battery that wasn't drained overnight.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="safety" aria-labelledby="safety-title">
+  <div class="wrap">
+    <p class="eyebrow">Safety</p>
+    <h2 id="safety-title">Built for a laptop that might end up in a bag</h2>
+    <p class="section-intro">A laptop working with its lid shut can't cool itself as well, and a dead battery helps nobody. These limits are on from the start. You can change them in the settings file.</p>
+    <div class="grid">
+      <div class="card"><h3>Battery floor</h3><p>On battery, normal sleep comes back at 25%. It stays off until the laptop is charging or the battery is back to 30%.</p></div>
+      <div class="card"><h3>Heat stop (Mac)</h3><p>If macOS reports that the Mac is running hot, Second Shift lets it sleep and waits at least 10 minutes before trying again.</p></div>
+      <div class="card"><h3>Time limit</h3><p>No single session lasts longer than 8 hours, even if an agent gets stuck in a loop.</p></div>
+      <div class="card"><h3>Crash safety</h3><p>A small watchdog puts normal sleep back if Second Shift quits unexpectedly. After a restart, the app checks again as soon as it opens.</p></div>
+    </div>
+    <p class="note warn">Windows and Linux don't give apps a standard way to read how hot the laptop is, so there the battery floor and time limit are the only safety nets. Wherever you can, leave the laptop on a desk rather than in a bag.</p>
+  </div>
+</section>
+
+<section aria-labelledby="compare-title">
+  <div class="wrap">
+    <p class="eyebrow">Compared with</p>
+    <h2 id="compare-title">Other ways to do it</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Second Shift</th><th scope="col"><code>caffeinate</code> and idle-only keep-awake apps</th><th scope="col">Changing the sleep setting by hand</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Keeps working with the lid closed</th><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><th scope="row">Turns itself off when the agent finishes</th><td class="yes">Yes</td><td class="yes">Partly: only for the command it wraps</td><td class="no">No, you have to remember</td></tr>
+          <tr><th scope="row">Stops on low battery</th><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+          <tr><th scope="row">Tells your phone when it's done</th><td class="yes">Yes, if you want</td><td class="no">No</td><td class="no">No</td></tr>
+          <tr><th scope="row">Needs admin rights</th><td>Once on Mac, never on Windows or Linux</td><td class="yes">No</td><td>Mac: every time</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-title">
+  <div class="narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faq-title">Questions</h2>
+    <details><summary>Why does the Mac version ask for my password?</summary><p>macOS only lets an administrator switch off sleep with the lid closed. During setup, macOS asks for your password once and adds a rule allowing exactly two commands: switch lid-closed sleep off, and switch it back on. Nothing else runs with admin rights. The <a href="guide.html#mac-setup">guide</a> shows the rule word for word.</p></details>
+    <details><summary>Does it need admin rights on Windows?</summary><p>No. It changes the "when I close the lid" setting in your own power plan, the same setting you'd find in Control Panel, and puts your old value back afterwards. If your workplace controls that setting through Group Policy, Second Shift will tell you it can't change it.</p></details>
+    <details><summary>What if Second Shift crashes while my laptop is in a bag?</summary><p>A small watchdog process notices within seconds and puts normal sleep back. If the whole computer loses power instead, the app checks for a leftover setting and cleans it up the next time it starts, which happens automatically at login.</p></details>
+    <details><summary>Does it work with Cursor or the Claude desktop app?</summary><p>Cursor's command-line agent is detected automatically. Desktop apps are harder to read: they use some processor time even when they're doing nothing. For those, pick "Keep awake for 1 hour" or "3 hours" from the menu, or add the app to the watched programs in the settings file.</p></details>
+    <details><summary>Can I answer Claude from my phone while the lid is shut?</summary><p>Yes. If you use Claude Code's Remote Control (or a similar tool), tick "Stay awake while Claude waits for me" in the menu. When Claude asks you something, the laptop stays awake for up to 45 minutes so your reply gets through, and with phone notifications on, you'll know when it's asking. <a href="guide.html#remote">More in the guide</a>.</p></details>
+    <details><summary>Will my agent still have internet with the lid closed?</summary><p>Yes. The laptop stays fully awake, exactly as if the lid were open, except that the screen is off.</p></details>
+    <details><summary>Does it work on Linux?</summary><p>Yes, as a beta. It needs a desktop that uses systemd (Ubuntu, Fedora, Debian and most others do), and it asks systemd to ignore the lid while agents work, so no admin rights are needed. The battery floor and time limit work the same as on Mac and Windows.</p></details>
+    <details><summary>Why a command instead of a download button?</summary><p>The command downloads the app straight from the public release page, puts it in the right place, connects Claude Code and starts it, all in one go. It also skips the "unidentified developer" warnings that downloaded apps from small developers get. You can read the script before you run it: open the address in your browser. If you'd rather download a file, the <a href="guide.html#install">guide</a> has those too.</p></details>
+    <details><summary>Do phone notifications send my data anywhere?</summary><p>Only if you turn them on. Then each notification (for example "Your agents finished after 1h 20m") goes to ntfy.sh on a private, randomly named channel that only your phone subscribes to. Your code, prompts and file names are never sent. See the <a href="privacy.html">privacy page</a>.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes, with no account, ads or tracking. If it saves you some evenings you can <a href="support.html">leave a tip</a>, but every feature is free for everyone either way.</p></details>
+  </div>
+</section>
+
+<section class="center" aria-labelledby="cta-title">
+  <div class="narrow">
+    <h2 id="cta-title">Let your agents work the late shift</h2>
+    <div class="install" data-install>
+      <div class="install-tabs" role="group" aria-label="Your computer">
+        <button type="button" data-os="unix" aria-selected="true">Mac or Linux</button>
+        <button type="button" data-os="win" aria-selected="false">Windows</button>
+      </div>
+      <div data-for="unix">
+        <div class="install-cmd"><code data-cmd="unix">curl -fsSL https://secondshift.app/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
+        <p class="install-hint">Paste this into Terminal. On a Mac, it asks for your password once.</p>
+      </div>
+      <div data-for="win" hidden>
+        <div class="install-cmd"><code data-cmd="win">irm https://secondshift.app/install.ps1 | iex</code><button type="button" class="copy" data-copy>Copy</button></div>
+        <p class="install-hint">Paste this into PowerShell (open Start and type PowerShell). No admin rights needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="26" height="26">Second Shift</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="guide.html">Guide</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a data-link="source" href="#">Source code</a></li>
+      </ul>
+    </nav>
+    <p>© <span data-year>2026</span> Second Shift. Not affiliated with Anthropic, OpenAI, Apple or Microsoft.</p>
+  </div>
+</footer>
+</body>
+</html>

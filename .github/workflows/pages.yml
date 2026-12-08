@@ -1,0 +1,34 @@
+name: Website
+# Publishes site/ to GitHub Pages (free) with the install commands and
+# download links pointed at this repository's releases.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'install.sh', 'install.ps1', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      # Pages must be switched on once (Settings > Pages > Source: GitHub Actions).
+      - uses: actions/configure-pages@v5
+      - name: Build the site
+        env:
+          STRIPE_PAYMENT_LINK: ${{ vars.STRIPE_PAYMENT_LINK }}
+          CUSTOM_SITE_URL: ${{ vars.SITE_URL }}
+        run: ./site/build.sh _site
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: _site }
+      - id: deployment
+        uses: actions/deploy-pages@v4
