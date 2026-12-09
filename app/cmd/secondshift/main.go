@@ -293,6 +293,29 @@ func firstRunDefaults(dir string, b platform.Backend, e *engine.Engine) {
 			e.Log.Printf("start at login turned on (first run)")
 		}
 		_ = os.WriteFile(marker, []byte(time.Now().Format(time.RFC3339)), 0o644)
+		// Someone who dragged the app in from the disk image should end up
+		// where the one-line installer leaves them: Claude Code connected
+		// and the one-time setup offered straight away.
+		if p, err := core.ClaudeSettingsPath(); err == nil {
+			if _, err := os.Stat(filepath.Dir(p)); err == nil {
+				if installed, _ := core.ClaudeHooksInstalled(p, hookExe()); !installed {
+					if err := core.InstallClaudeHooks(p, hookExe()); err == nil {
+						e.Log.Printf("connected to Claude Code (first run)")
+						b.Notify(brand.Name, "Connected to Claude Code. Your laptop will stay awake while it works, even with the lid closed.")
+					}
+				}
+			}
+		}
+		if b.SetupNeeded() {
+			go func() {
+				time.Sleep(2 * time.Second)
+				if err := b.Setup(); err != nil {
+					e.Log.Printf("first-run setup skipped: %v (use Finish setup in the menu)", err)
+				} else {
+					e.Log.Printf("setup finished (first run)")
+				}
+			}()
+		}
 	} else if b.LoginItemEnabled() {
 		// The app may have moved (for example into /Applications).
 		_ = b.SetLoginItem(true, selfExe())
