@@ -40,6 +40,7 @@ plutil -lint "$APP/Contents/Info.plist" >/dev/null
 
 if [[ -n "${SIGN_ID:-}" ]]; then
   echo "Signing with: $SIGN_ID"
+  security find-identity -v -p codesigning || true
   codesign --force --options runtime --timestamp --sign "$SIGN_ID" "$APP"
 else
   echo "No SIGN_ID: ad-hoc signing (fine for your own Mac, not for sharing)."
@@ -59,7 +60,7 @@ ditto -c -k --keepParent "$APP" "$ZIP"
 
 if [[ -n "${SIGN_ID:-}" && ${#NOTARY[@]} -gt 0 ]]; then
   echo "Notarizing (takes a few minutes)..."
-  xcrun notarytool submit "$ZIP" "${NOTARY[@]}" --wait
+  xcrun notarytool submit "$ZIP" "${NOTARY[@]}" --wait --timeout 45m
   xcrun stapler staple "$APP"
   rm "$ZIP"; ditto -c -k --keepParent "$APP" "$ZIP"
   spctl --assess --type execute --verbose "$APP"
@@ -79,7 +80,7 @@ rm -rf "$STAGE"
 if [[ -n "${SIGN_ID:-}" ]]; then
   codesign --force --timestamp --sign "$SIGN_ID" "$DMG"
   if [[ ${#NOTARY[@]} -gt 0 ]]; then
-    xcrun notarytool submit "$DMG" "${NOTARY[@]}" --wait
+    xcrun notarytool submit "$DMG" "${NOTARY[@]}" --wait --timeout 45m
     xcrun stapler staple "$DMG"
     spctl --assess --type open --context context:primary-signature --verbose "$DMG"
   fi
