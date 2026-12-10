@@ -8,6 +8,8 @@
 # Needs: Xcode Command Line Tools (xcode-select --install) and Go 1.26+.
 # NOTARY_PROFILE is a keychain profile made once with:
 #   xcrun notarytool store-credentials secondshift --apple-id you@example.com --team-id TEAMID
+# Or use an App Store Connect API key instead (what the release workflow does):
+#   NOTARY_KEY=/path/AuthKey_XXXX.p8 NOTARY_KEY_ID=XXXX NOTARY_ISSUER=uuid
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -45,12 +47,19 @@ else
 fi
 codesign --verify --strict --verbose=2 "$APP"
 
+NOTARY=()
+if [[ -n "${NOTARY_KEY:-}" ]]; then
+  NOTARY=(--key "$NOTARY_KEY" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER")
+elif [[ -n "${NOTARY_PROFILE:-}" ]]; then
+  NOTARY=(--keychain-profile "$NOTARY_PROFILE")
+fi
+
 ZIP="$OUT/Second-Shift-$VERSION-mac.zip"
 ditto -c -k --keepParent "$APP" "$ZIP"
 
-if [[ -n "${SIGN_ID:-}" && -n "${NOTARY_PROFILE:-}" ]]; then
+if [[ -n "${SIGN_ID:-}" && ${#NOTARY[@]} -gt 0 ]]; then
   echo "Notarizing (takes a few minutes)..."
-  xcrun notarytool submit "$ZIP" --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun notarytool submit "$ZIP" "${NOTARY[@]}" --wait
   xcrun stapler staple "$APP"
   rm "$ZIP"; ditto -c -k --keepParent "$APP" "$ZIP"
   spctl --assess --type execute --verbose "$APP"
@@ -69,9 +78,10 @@ hdiutil create -quiet -volname "Second Shift" -srcfolder "$STAGE" -ov -format UD
 rm -rf "$STAGE"
 if [[ -n "${SIGN_ID:-}" ]]; then
   codesign --force --timestamp --sign "$SIGN_ID" "$DMG"
-  if [[ -n "${NOTARY_PROFILE:-}" ]]; then
-    xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait
+  if [[ ${#NOTARY[@]} -gt 0 ]]; then
+    xcrun notarytool submit "$DMG" "${NOTARY[@]}" --wait
     xcrun stapler staple "$DMG"
+    spctl --assess --type open --context context:primary-signature --verbose "$DMG"
   fi
 fi
 
