@@ -165,3 +165,7 @@ details p { color: var(--muted); margin: 10px 0 0; }
 .install-cmd code { flex: 1; min-width: 0; background: none; border: 0; padding: 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
 .copy { font: inherit; font-size: 14px; font-weight: 650; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 7px 14px; cursor: pointer; flex: none; }
 .install-hint { margin: 8px 2px 0; font-size: 14px; color: var(--muted); }
+.install-dl { width: 100%; justify-content: center; }
+.install-alt { margin-top: 10px; font-size: 14px; }
+.install-alt summary { color: var(--muted); cursor: pointer; }
+.install-alt .install-cmd { margin-top: 8px; }

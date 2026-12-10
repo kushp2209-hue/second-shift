@@ -48,12 +48,20 @@
     <p class="lede">Second Shift keeps your laptop awake with the lid shut while Claude Code, Codex and other AI agents are busy. When they finish, it lets the laptop sleep again.</p>
     <div class="install" data-install>
       <div class="install-tabs" role="group" aria-label="Your computer">
-        <button type="button" data-os="unix" aria-selected="true">Mac or Linux</button>
+        <button type="button" data-os="mac" aria-selected="true">Mac</button>
         <button type="button" data-os="win" aria-selected="false">Windows</button>
+        <button type="button" data-os="unix" aria-selected="false">Linux</button>
       </div>
-      <div data-for="unix">
+      <div data-for="mac">
+        <a class="btn btn-lg install-dl" data-link="mac-dmg" href="guide.html#install">Download for Mac</a>
+        <p class="install-hint">Open the download, drag Second Shift into Applications, then open it. It asks for your password once. Works on Apple Silicon and Intel.</p>
+        <details class="install-alt"><summary>Prefer Terminal?</summary>
+          <div class="install-cmd"><code data-cmd="unix">curl -fsSL https://secondshift.app/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
+        </details>
+      </div>
+      <div data-for="unix" hidden>
         <div class="install-cmd"><code data-cmd="unix">curl -fsSL https://secondshift.app/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
-        <p class="install-hint">Paste this into Terminal. On a Mac, it asks for your password once.</p>
+        <p class="install-hint">Paste this into a terminal. Linux support is in beta.</p>
       </div>
       <div data-for="win" hidden>
         <div class="install-cmd"><code data-cmd="win">irm https://secondshift.app/install.ps1 | iex</code><button type="button" class="copy" data-copy>Copy</button></div>
@@ -187,7 +195,7 @@
     <details><summary>Can I answer Claude from my phone while the lid is shut?</summary><p>Yes. If you use Claude Code's Remote Control (or a similar tool), tick "Stay awake while Claude waits for me" in the menu. When Claude asks you something, the laptop stays awake for up to 45 minutes so your reply gets through, and with phone notifications on, you'll know when it's asking. <a href="guide.html#remote">More in the guide</a>.</p></details>
     <details><summary>Will my agent still have internet with the lid closed?</summary><p>Yes. The laptop stays fully awake, exactly as if the lid were open, except that the screen is off.</p></details>
     <details><summary>Does it work on Linux?</summary><p>Yes, as a beta. It needs a desktop that uses systemd (Ubuntu, Fedora, Debian and most others do), and it asks systemd to ignore the lid while agents work, so no admin rights are needed. The battery floor and time limit work the same as on Mac and Windows.</p></details>
-    <details><summary>Why a command instead of a download button?</summary><p>The command downloads the app straight from the public release page, puts it in the right place, connects Claude Code and starts it, all in one go. It also skips the "unidentified developer" warnings that downloaded apps from small developers get. You can read the script before you run it: open the address in your browser. If you'd rather download a file, the <a href="guide.html#install">guide</a> has those too.</p></details>
+    <details><summary>Is the Mac download safe to open?</summary><p>Yes. The app is signed with an Apple Developer ID and checked by Apple (notarized), so it opens without "unidentified developer" warnings. On Windows and Linux the one-line command downloads the app straight from the public release page and sets it up. You can read the script first by opening its address in your browser. The <a href="guide.html#install">guide</a> lists every download.</p></details>
     <details><summary>Do phone notifications send my data anywhere?</summary><p>Only if you turn them on. Then each notification (for example "Your agents finished after 1h 20m") goes to ntfy.sh on a private, randomly named channel that only your phone subscribes to. Your code, prompts and file names are never sent. See the <a href="privacy.html">privacy page</a>.</p></details>
     <details><summary>Is it really free?</summary><p>Yes, with no account, ads or tracking. If it saves you some evenings you can <a href="support.html">leave a tip</a>, but every feature is free for everyone either way.</p></details>
   </div>
@@ -198,12 +206,20 @@
     <h2 id="cta-title">Let your agents work the late shift</h2>
     <div class="install" data-install>
       <div class="install-tabs" role="group" aria-label="Your computer">
-        <button type="button" data-os="unix" aria-selected="true">Mac or Linux</button>
+        <button type="button" data-os="mac" aria-selected="true">Mac</button>
         <button type="button" data-os="win" aria-selected="false">Windows</button>
+        <button type="button" data-os="unix" aria-selected="false">Linux</button>
       </div>
-      <div data-for="unix">
+      <div data-for="mac">
+        <a class="btn btn-lg install-dl" data-link="mac-dmg" href="guide.html#install">Download for Mac</a>
+        <p class="install-hint">Open the download, drag Second Shift into Applications, then open it. It asks for your password once. Works on Apple Silicon and Intel.</p>
+        <details class="install-alt"><summary>Prefer Terminal?</summary>
+          <div class="install-cmd"><code data-cmd="unix">curl -fsSL https://secondshift.app/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
+        </details>
+      </div>
+      <div data-for="unix" hidden>
         <div class="install-cmd"><code data-cmd="unix">curl -fsSL https://secondshift.app/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
-        <p class="install-hint">Paste this into Terminal. On a Mac, it asks for your password once.</p>
+        <p class="install-hint">Paste this into a terminal. Linux support is in beta.</p>
       </div>
       <div data-for="win" hidden>
         <div class="install-cmd"><code data-cmd="win">irm https://secondshift.app/install.ps1 | iex</code><button type="button" class="copy" data-copy>Copy</button></div>
