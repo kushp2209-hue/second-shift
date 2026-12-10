@@ -50,16 +50,18 @@
   for (var k = 0; k < codes.length; k++) codes[k].textContent = cmds[codes[k].getAttribute("data-cmd")];
 
   function choose(box, os) {
+    if (!box.querySelector('[data-for="' + os + '"]')) os = os === "mac" ? "unix" : os;
     var tabs = box.querySelectorAll("[data-os]");
     for (var t = 0; t < tabs.length; t++) tabs[t].setAttribute("aria-selected", String(tabs[t].getAttribute("data-os") === os));
     var parts = box.querySelectorAll("[data-for]");
     for (var p = 0; p < parts.length; p++) parts[p].hidden = parts[p].getAttribute("data-for") !== os;
   }
-  var isWin = /Windows/i.test(navigator.userAgent);
+  var ua = navigator.userAgent;
+  var defaultOS = /Windows/i.test(ua) ? "win" : (/Linux/i.test(ua) && !/Android/i.test(ua)) ? "unix" : "mac";
   var boxes = document.querySelectorAll("[data-install]");
   for (var b = 0; b < boxes.length; b++) {
     (function (box) {
-      choose(box, isWin ? "win" : "unix");
+      choose(box, defaultOS);
       box.addEventListener("click", function (e) {
         var tab = e.target.closest("[data-os]");
         if (tab) { choose(box, tab.getAttribute("data-os")); return; }
