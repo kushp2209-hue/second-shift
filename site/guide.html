@@ -76,6 +76,7 @@
 <p>You need macOS 13 Ventura or later, on an Apple Silicon or Intel Mac. The app goes into Applications and a moon appears in the menu bar. There's no window: everything happens from that menu.</p>
 <p>The installer asks for your Mac password once, so that Second Shift may switch lid sleep off and on. <a href="#mac-setup">What this does</a>. If you skip it, choose <strong>Finish setup</strong> in the menu later.</p>
 <p><strong>Download:</strong> <a data-link="mac-dmg" href="#install">get the disk image</a>, open it and drag Second Shift into Applications, then open Second Shift from Applications. The app is signed and notarized by Apple, so it opens without warnings. The Terminal command above does the same thing in one step.</p>
+<p><strong>Homebrew:</strong> <code>brew tap kushp2209-hue/second-shift https://github.com/kushp2209-hue/second-shift</code> then <code>brew install --cask second-shift</code>. Open Second Shift from Applications afterwards to finish setup.</p>
 
 <h3 id="mac-setup">Why the Mac version needs your password once</h3>
 <p>Apps that only keep a Mac awake while it's idle, like the built-in <code>caffeinate</code> command, can't stop the sleep that comes with closing the lid. macOS has one switch for that, <code>pmset disablesleep</code>, and only an administrator can flip it.</p>
